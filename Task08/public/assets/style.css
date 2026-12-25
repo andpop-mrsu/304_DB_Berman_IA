@@ -1,0 +1,390 @@
+:root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d7dce5;
+    --primary: #2457c5;
+    --primary-hover: #1c46a3;
+    --danger: #b42318;
+    --danger-hover: #8f1c13;
+    --success-bg: #e9f7ef;
+    --success-text: #17663a;
+    --error-bg: #fdecea;
+    --error-text: #9f1c14;
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.page {
+    width: min(1280px, calc(100% - 2rem));
+    margin: 2rem auto 4rem;
+}
+
+.page.narrow {
+    width: min(820px, calc(100% - 2rem));
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.page-header h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+
+.muted {
+    margin: 0;
+    color: var(--muted);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+}
+
+.alert.error {
+    background: var(--error-bg);
+    color: var(--error-text);
+    border-color: #f3b4ae;
+}
+
+.alert.success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: #a8d9bc;
+}
+
+.alert ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.filter label {
+    font-weight: 600;
+}
+
+.filter select {
+    min-width: 280px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+th,
+td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eef2f8;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafbfd;
+}
+
+td.actions {
+    white-space: nowrap;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+    background: var(--primary);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.button.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.button.secondary:hover {
+    background: #eef2f8;
+}
+
+.button.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.button.danger:hover {
+    background: var(--danger-hover);
+    border-color: var(--danger-hover);
+}
+
+.button.small {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.875rem;
+}
+
+.bottom-actions {
+    margin-top: 1.25rem;
+}
+
+.empty-state {
+    padding: 2rem 1rem;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+.empty-state p {
+    margin-top: 0;
+    color: var(--muted);
+}
+
+.card {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.form-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.field label,
+.field legend {
+    font-weight: 600;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: 2px solid rgba(36, 87, 197, 0.25);
+    border-color: var(--primary);
+}
+
+.field select:disabled,
+.field input:disabled {
+    background: #f1f3f6;
+    color: var(--muted);
+}
+
+.radio-group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+}
+
+.radio-group legend {
+    width: 100%;
+    margin-bottom: 0.35rem;
+    padding: 0;
+}
+
+.radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.radio-label input {
+    width: auto;
+}
+
+.required {
+    color: var(--danger);
+}
+
+.field-error {
+    margin: 0;
+    color: var(--error-text);
+    font-size: 0.9rem;
+}
+
+.hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.25rem;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 0.5rem 1rem;
+    margin: 0 0 1rem;
+}
+
+.details dt {
+    color: var(--muted);
+}
+
+.details dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.grade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.9rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e8edf8;
+    color: #1f3d7a;
+    font-weight: 700;
+}
+
+.grade-5 {
+    background: #dff3e6;
+    color: #17663a;
+}
+
+.grade-4 {
+    background: #e4eefb;
+    color: #1c4d97;
+}
+
+.grade-3 {
+    background: #fff3d6;
+    color: #855600;
+}
+
+.grade-2 {
+    background: #fde3e0;
+    color: #9f1c14;
+}
+
+@media (max-width: 640px) {
+    .page,
+    .page.narrow {
+        width: min(100% - 1rem, 1280px);
+        margin-top: 1rem;
+    }
+
+    .page-header {
+        flex-direction: column;
+    }
+
+    .filter select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+
+    .details dd {
+        margin-bottom: 0.65rem;
+    }
+}
